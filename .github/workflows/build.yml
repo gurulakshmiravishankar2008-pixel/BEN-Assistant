@@ -44,3 +44,4 @@ steps:
     with:
       name: BEN-Android-APK
       path: bin/*.apk
+# Trigger BEN APK build
