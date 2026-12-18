@@ -17,11 +17,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt update
-          sudo apt install -y \
-            git zip unzip openjdk-17-jdk \
-            python3-pip autoconf libtool \
-            pkg-config zlib1g-dev libffi-dev \
-            libssl-dev cmake
+          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libffi-dev libssl-dev cmake
 
       - name: Install Buildozer
         run: |
@@ -30,9 +26,17 @@ jobs:
       - name: Build Android APK
         run: |
           export PATH=$PATH:$HOME/.local/bin
-          buildozer android debug
+          buildozer -v android debug 2>&1 | tee build.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEN-Build-Log
+          path: build.log
 
       - name: Save APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: BEN-Android-APK
